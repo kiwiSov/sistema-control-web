@@ -1,0 +1,9 @@
+{
+  "name": "sistema-control-web",
+  "version": "1.0.0",
+  "description": "Version web del Sistema de control (ordenes de compra + taller de computadoras)",
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.19.2", "jsonwebtoken": "^9.0.2", "pg": "^8.11.5" }
+}

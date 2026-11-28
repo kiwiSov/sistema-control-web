@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='utf-8'>
+<title>Orden de compra {{FOLIO}}</title>
+<style>
+  @page { size: letter; margin: 14mm; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #222; font-size: 13px; margin: 0; }
+  .hoja { max-width: 800px; margin: 0 auto; padding: 18px; }
+  .encabezado { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #2f5d8a; padding-bottom: 8px; margin-bottom: 16px; }
+  .encabezado h1 { margin: 0; font-size: 24px; color: #2f5d8a; }
+  .encabezado .sub { color: #666; font-size: 12px; }
+  .folio { font-size: 22px; font-weight: bold; text-align: right; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+  th { background: #2f5d8a; color: #fff; text-align: left; padding: 6px 8px; font-size: 12px; }
+  td { padding: 5px 8px; border-bottom: 1px solid #ddd; }
+  tr:nth-child(even) td { background: #f5f8fb; }
+  tr.total td { font-weight: bold; background: #e3ecf5; border-top: 2px solid #2f5d8a; }
+  .pie { margin-top: 24px; font-size: 11px; color: #777; border-top: 1px solid #ccc; padding-top: 6px; }
+  .boton { margin: 10px 0; padding: 8px 16px; font-size: 14px; cursor: pointer; }
+  @media print { .no-imprimir { display: none; } }
+</style>
+<style>
+  .datos { display: flex; gap: 14px; margin-bottom: 14px; }
+  .caja { flex: 1; border: 1px solid #ccc; border-radius: 4px; padding: 8px 10px; }
+  .caja h3 { margin: 0 0 6px 0; font-size: 12px; color: #2f5d8a; text-transform: uppercase; }
+  .caja p { margin: 2px 0; }
+  .totales { width: 300px; margin-left: auto; }
+  .totales td { border: none; background: none !important; }
+  .der { text-align: right; }
+</style>
+</head>
+<body>
+<div class='hoja'>
+  <button class='boton no-imprimir' onclick='window.print()'>Imprimir / Guardar como PDF</button>
+  <div class='encabezado'>
+    <div><h1>ORDEN DE COMPRA</h1><div class='sub'>Sistema de control</div></div>
+    <div class='folio'>{{FOLIO}}<div class='sub'>Estado: {{ESTADO}}</div></div>
+  </div>
+  <div class='datos'>
+    <div class='caja'><h3>Proveedor</h3><p><b>{{PROVEEDOR}}</b></p><p>RFC: {{RFC}}</p><p>Contacto: {{CONTACTO}}</p><p>Tel: {{TELEFONO}}</p><p>{{CORREO}}</p></div>
+    <div class='caja'><h3>Datos de la orden</h3><p>Fecha de creacion: {{FECHA_CREACION}}</p><p>Fecha de entrega: {{FECHA_ENTREGA}}</p><p>Condiciones de pago: {{CONDICIONES_PAGO}}</p><p>Elaboro: {{CREADA_POR}}</p></div>
+  </div>
+  <table>
+    <tr><th>#</th><th>Clave</th><th>Descripcion</th><th>Unidad</th><th class='der'>Cantidad</th><th class='der'>Precio</th><th class='der'>Importe</th><th class='der'>Recibida</th><th class='der'>Pendiente</th></tr>
+    <!--INICIO_PARTIDAS-->
+    <tr><td>{{NUM}}</td><td>{{CLAVE}}</td><td>{{DESCRIPCION}}</td><td>{{UNIDAD}}</td><td class='der'>{{CANTIDAD}}</td><td class='der'>{{PRECIO}}</td><td class='der'>{{IMPORTE}}</td><td class='der'>{{RECIBIDA}}</td><td class='der'>{{PENDIENTE}}</td></tr>
+    <!--FIN_PARTIDAS-->
+  </table>
+  <table class='totales'>
+    <tr><td>Subtotal</td><td class='der'>{{SUBTOTAL}}</td></tr>
+    <tr><td>IVA (16%)</td><td class='der'>{{IVA}}</td></tr>
+    <tr class='total'><td>TOTAL</td><td class='der'>{{TOTAL}}</td></tr>
+  </table>
+  <div class='caja'><h3>Observaciones</h3><p>{{OBSERVACIONES}}</p></div>
+  <h3>Historial de la orden</h3>
+  <table>
+    <tr><th>Fecha</th><th>Usuario</th><th>De</th><th>A</th></tr>
+    <!--INICIO_HISTORIAL-->
+    <tr><td>{{H_FECHA}}</td><td>{{H_USUARIO}}</td><td>{{H_DE}}</td><td>{{H_A}}</td></tr>
+    <!--FIN_HISTORIAL-->
+  </table>
+  <div class='pie'>Documento generado el {{FECHA_IMPRESION}} por {{IMPRESO_POR}}</div>
+</div>
+</body>
+</html>
