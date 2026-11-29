@@ -2,7 +2,7 @@
 
 Versión web del proyecto integrado hecho en Java (NetBeans). Tiene las mismas funciones y reglas, y usa **la misma base de datos** (PostgreSQL en Supabase), pero ahora se usa desde el navegador.
 
-- **Página en línea:** https://TU-NOMBRE.onrender.com
+- **Página en línea:** https://sistema-control-web-qpuy.onrender.com
 - **Código fuente:** https://github.com/kiwiSov/sistema-control-web
 
 ---
@@ -11,7 +11,7 @@ Versión web del proyecto integrado hecho en Java (NetBeans). Tiene las mismas f
 
 ### Opción 1: entrar a la página (recomendada, no se instala nada)
 
-1. Abrir el enlace: **https://TU-NOMBRE.onrender.com**
+1. Abrir el enlace: https://sistema-control-web-qpuy.onrender.com
 2. **Esperar** si tarda en cargar. La página está en un hosting gratuito que se "duerme" cuando nadie la visita; la primera carga puede tardar cerca de **1 minuto**. Después responde normal. No hay que activar nada.
 3. Iniciar sesión con una de estas cuentas:
 
