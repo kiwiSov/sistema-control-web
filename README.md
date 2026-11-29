@@ -1,146 +1,110 @@
 # Sistema de control: órdenes de compra y taller de computadoras
 
-Versión web del proyecto integrado desarrollado en Java (NetBeans). Mantiene las mismas funciones, las mismas reglas de negocio y **la misma base de datos** (PostgreSQL en Supabase), pero ahora se usa desde el navegador.
+Versión web del proyecto integrado hecho en Java (NetBeans). Tiene las mismas funciones y reglas, y usa **la misma base de datos** (PostgreSQL en Supabase), pero ahora se usa desde el navegador.
 
-**Página en línea:** https://TU-NOMBRE.onrender.com
-**Repositorio:** https://github.com/kiwiSov/sistema-control-web
+- **Página en línea:** https://TU-NOMBRE.onrender.com
+- **Código fuente:** https://github.com/kiwiSov/sistema-control-web
 
-> El plan gratuito del hosting se "duerme" tras unos 15 minutos sin visitas. La primera carga puede tardar cerca de un minuto; después responde normal.
+---
 
-## Usuarios de prueba
+## Cómo ver el proyecto (para el profesor)
 
-| Tipo | Usuario | Contraseña |
-|---|---|---|
-| Administrador | `admin` | `admin123` |
-| Usuario normal | `usuario` | `usuario123` |
+### Opción 1: entrar a la página (recomendada, no se instala nada)
 
-El administrador puede gestionar proveedores, materiales y usuarios. El usuario normal solo opera órdenes y equipos.
+1. Abrir el enlace: **https://TU-NOMBRE.onrender.com**
+2. **Esperar** si tarda en cargar. La página está en un hosting gratuito que se "duerme" cuando nadie la visita; la primera carga puede tardar cerca de **1 minuto**. Después responde normal. No hay que activar nada.
+3. Iniciar sesión con una de estas cuentas:
 
-## Qué incluye
+   | Tipo | Usuario | Contraseña |
+   |---|---|---|
+   | Administrador | `admin` | `admin123` |
+   | Usuario normal | `usuario` | `usuario123` |
 
-**Inicio de sesión:** selector Administrador / Usuario, combo con las cuentas activas y contraseña.
+   El administrador además gestiona proveedores, materiales y usuarios.
 
-**Menú principal:** acceso a las dos áreas del sistema.
+Si después de 2 minutos no abre, recargar la página una vez más.
 
-**Administración de órdenes de compra**
-- **Panel:** indicadores, entregas vencidas y gráficas (estado, proveedor, categoría, material pendiente).
-- **Nueva orden:** folio automático, partidas, subtotal, IVA (16%) y total. Permite exportar un CSV preliminar.
-- **Seguimiento:** enviar, cerrar y cancelar órdenes; registrar recepciones por partida (parciales o totales); historial de cambios; impresión de la orden con el formato de la plantilla `OrdenCompra.html`.
-- **Reportes:** 8 reportes (pendientes, por proveedor, por periodo, gasto por categoría, historial de precios, por estado, entregas vencidas y material pendiente de recibir), con CSV e impresión.
-- **Proveedores, Materiales y Usuarios** (solo administrador): alta, edición y baja, con exportación a CSV e impresión con formato.
+### Opción 2: ejecutarlo en la computadora (localhost)
 
-**Control de computadoras (taller)**
-- Estadísticas, stock por tipo, agregar equipo, ver / actualizar / eliminar, equipos entregados y 6 reportes.
-- Las validaciones son las mismas del programa Java (nombre solo con letras, falla sin comas, costo hasta $100,000).
+**Se necesita:**
+- [Node.js](https://nodejs.org) versión 18 o superior (la LTS).
+- Internet (la base de datos está en la nube).
+- El archivo **`conexion.properties`** con los datos de la base. No está en GitHub por seguridad; viene **aparte, junto con la entrega**.
 
-**Exportar e imprimir:** todas las listas se pueden exportar a CSV o imprimir con el formato de `Reporte.html`, completas o filtradas (por proveedor, estado, categoría, rol, tipo de equipo, etc.). Las tablas también se pueden buscar y ordenar. Incluye modo claro y oscuro.
-
-## Cómo funciona
-
-```
-Navegador  ->  Servidor Node.js (Express)  ->  Base de datos PostgreSQL (Supabase)
- (public/)         (server.js, /api)
-```
-
-Un navegador no puede conectarse directo a PostgreSQL sin exponer las credenciales, por eso existe el servidor: guarda la conexión a la base y expone una API que la página consume. Las contraseñas de usuario se almacenan y comparan con SHA-256, igual que en la versión Java. La sesión se maneja con un token (JWT) que dura 8 horas.
-
-Las reglas de la base (llaves únicas, llaves foráneas, restricciones CHECK) siguen protegiendo los datos; el servidor traduce sus errores a mensajes claros.
-
-## Ejecutarlo en local (localhost)
-
-### Requisitos
-- [Node.js](https://nodejs.org) 18 o superior (versión LTS).
-- Conexión a internet (la base de datos está en Supabase).
-- El archivo `conexion.properties` con los datos de la base. **No viene en el repositorio por seguridad**; se entrega por separado.
-
-### Pasos
-1. Descargar el repositorio (botón **Code > Download ZIP**) y descomprimirlo, o clonarlo:
-   ```
-   git clone https://github.com/kiwiSov/sistema-control-web.git
-   ```
-2. Abrir una terminal dentro de la carpeta del proyecto (donde está `server.js`).
-3. Copiar `conexion.properties` en esa misma carpeta, junto a `server.js`. Formato:
-   ```
-   host=HOST_DE_SUPABASE
-   puerto=5432
-   base=postgres
-   usuario=USUARIO
-   contrasena=CONTRASENA
-   ssl=require
-   ```
-   Alternativa: copiar `.env.example` como `.env` y llenar las variables.
+**Pasos:**
+1. Descargar el código: en GitHub, botón **Code > Download ZIP**, y descomprimirlo (o `git clone https://github.com/kiwiSov/sistema-control-web.git`).
+2. Abrir una terminal en la carpeta donde está `server.js`.
+3. Copiar el archivo `conexion.properties` en esa misma carpeta, junto a `server.js`.
 4. Instalar dependencias:
    ```
    npm install
    ```
-5. Iniciar el servidor:
+5. Iniciar:
    ```
    npm start
    ```
-   En la terminal debe aparecer `Conectado a la base de datos.`
-6. Abrir **http://localhost:3000** en el navegador e iniciar sesión con un usuario de prueba.
+   Debe aparecer: `Conectado a la base de datos.`
+6. Abrir **http://localhost:3000** en el navegador e iniciar sesión con las cuentas de arriba.
 
 Para detenerlo: `Ctrl + C` en la terminal.
 
-## Publicarlo como página web (Render)
+> No se necesita instalar ninguna base de datos: el sistema se conecta a la que ya está en Supabase.
 
-1. Subir el proyecto a un repositorio de GitHub (sin `conexion.properties` ni `.env`; el `.gitignore` ya los excluye).
-2. En [render.com](https://render.com) crear un **Web Service** conectado al repositorio.
-3. Configuración: Runtime `Node`, Build Command `npm install`, Start Command `npm start`, plan Free.
-4. En **Environment Variables** agregar:
+---
 
-   | Variable | Valor |
-   |---|---|
-   | `PGHOST` | host de la base |
-   | `PGPORT` | puerto (5432) |
-   | `PGDATABASE` | nombre de la base |
-   | `PGUSER` | usuario de la base |
-   | `PGPASSWORD` | contraseña de la base |
-   | `PGSSL` | `require` |
-   | `JWT_SECRET` | una frase larga y secreta |
+## Qué incluye
 
-5. En *Advanced*, Health Check Path: `/healthz`.
-6. Al terminar el despliegue, Render entrega un enlace `https://nombre.onrender.com`.
+**Inicio de sesión:** selector Administrador / Usuario, combo de cuentas activas y contraseña.
 
-Cada `git push` al repositorio redespliega la página automáticamente.
+**Administración de órdenes de compra**
+- **Panel:** indicadores, entregas vencidas y gráficas.
+- **Nueva orden:** folio automático, partidas, subtotal, IVA (16%) y total; CSV preliminar.
+- **Seguimiento:** enviar, cerrar y cancelar; recepciones por partida; historial; impresión con el formato de NetBeans.
+- **Reportes:** 8 reportes con gráficas, CSV e impresión.
+- **Proveedores, Materiales y Usuarios** (solo administrador): alta, edición y baja.
 
-## Base de datos
+**Control de computadoras (taller):** estadísticas, stock por tipo, agregar / ver / actualizar / eliminar equipos, equipos entregados y 6 reportes. Validaciones iguales a las del programa Java.
 
-Los scripts para crearla desde cero están en `BaseDeDatos/`:
+**Exportar e imprimir:** todas las listas se exportan a CSV o se imprimen con formato (`OrdenCompra.html` y `Reporte.html`), completas o filtradas por proveedor, estado, categoría, rol o tipo de equipo.
 
-- `esquema.sql`: tablas, restricciones y vistas.
-- `datos_ejemplo.sql` y `ordenes_ejemplo.sql`: datos de prueba.
-- `consultas_reportes.sql`: consultas de los reportes.
-
-Se ejecutan en Supabase desde **SQL Editor > New query**, en ese orden.
-
-## Estructura del proyecto
+## Cómo funciona
 
 ```
-server.js              Servidor Express y API (conexión a la base, reglas de negocio)
+Navegador  ->  Servidor Node.js (Express)  ->  PostgreSQL (Supabase)
+ (public/)         (server.js, /api)
+```
+
+Un navegador no puede conectarse directo a PostgreSQL sin exponer las credenciales; por eso el servidor guarda la conexión y la página le pide los datos por una API. Las contraseñas se comparan con SHA-256, igual que en la versión Java. Las reglas de la base (llaves únicas, foráneas y CHECK) siguen protegiendo los datos.
+
+## Estructura
+
+```
+server.js              Servidor y API (reglas de negocio, conexión a la base)
 package.json           Dependencias (express, pg, jsonwebtoken)
-public/
-  index.html           Interfaz completa (login, menús, módulos)
-  plantillas/
-    OrdenCompra.html   Formato de impresión de la orden (el mismo de NetBeans)
-    Reporte.html       Formato de impresión de listas y reportes
-BaseDeDatos/           Scripts SQL
+public/index.html      Interfaz completa
+public/plantillas/     Formatos de impresión (los mismos de NetBeans)
+BaseDeDatos/           Scripts SQL (esquema, datos de ejemplo, consultas)
 .env.example           Ejemplo de variables de entorno
 ```
 
-Para cambiar el aspecto de los documentos impresos basta editar los HTML de `public/plantillas/`, igual que en la versión Java.
+## Base de datos
 
-## Solución de problemas
+Los scripts para crearla desde cero están en `BaseDeDatos/` (`esquema.sql`, `datos_ejemplo.sql`, `ordenes_ejemplo.sql`). Se ejecutan en Supabase en **SQL Editor > New query**.
 
-| Problema | Causa probable | Solución |
-|---|---|---|
-| `npm` no se reconoce | Node.js no instalado o terminal abierta antes de instalarlo | Instalar Node.js LTS y reiniciar la terminal |
-| `ENOENT package.json` | Terminal en otra carpeta | Entrar a la carpeta donde está `server.js` |
-| "No hay conexión con la base de datos" en el login | Falta `conexion.properties` o sus datos son incorrectos | Revisar el archivo y los mensajes de la terminal |
-| La página en línea tarda en abrir | Plan gratuito en reposo | Esperar cerca de un minuto |
-| El login falla de pronto en la versión en línea | Proyecto de Supabase pausado por inactividad | Restaurarlo desde el panel de Supabase |
-| No se abre el documento al imprimir | El navegador bloqueó la ventana emergente | Permitir ventanas emergentes para el sitio |
+## Publicación (Render)
+
+Web Service conectado a este repositorio: Build `npm install`, Start `npm start`, y variables de entorno `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `PGSSL=require` y `JWT_SECRET`. Cada `git push` redespliega la página.
+
+## Problemas comunes
+
+| Problema | Solución |
+|---|---|
+| La página en línea tarda en abrir | Esperar cerca de 1 minuto (hosting gratuito en reposo) y recargar |
+| El login dice que no hay conexión con la base | Esperar y recargar; en local, revisar `conexion.properties` |
+| `npm` no se reconoce | Instalar Node.js LTS y reiniciar la terminal |
+| `ENOENT package.json` | La terminal está en otra carpeta; entrar a donde está `server.js` |
+| No se abre el documento al imprimir | Permitir ventanas emergentes para el sitio |
 
 ## Tecnologías
 
-Node.js · Express · PostgreSQL (Supabase) · JavaScript, HTML y CSS (sin frameworks en el cliente).
+Node.js · Express · PostgreSQL (Supabase) · JavaScript, HTML y CSS.
