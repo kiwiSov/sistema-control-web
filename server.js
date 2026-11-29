@@ -28,8 +28,8 @@ app.use(express.json({ limit: '100kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 const wrap = fn => (req, res) => fn(req, res).catch(e => {
   // 23503 FK, 23505 unico, 23514 check (las mismas reglas que protegen al programa Java)
-  const msg = { '23503': 'Ese registro esta en uso en otra tabla, no se puede borrar.', '23505': 'Ya existe un registro con ese dato (usuario, RFC o clave repetidos).',
-    '23514': 'Algun dato no cumple las reglas de la base.', '22P02': 'Dato con formato incorrecto.' }[e.code] || 'Error del servidor: ' + e.message;
+  const msg = { '23503': 'Ese registro está en uso en otra tabla, no se puede borrar.', '23505': 'Ya existe un registro con ese dato (usuario, RFC o clave repetidos).',
+    '23514': 'Algún dato no cumple las reglas de la base.', '22P02': 'Dato con formato incorrecto.' }[e.code] || 'Error del servidor: ' + e.message;
   res.status(e.status || 400).json({ error: e.status ? e.message : msg });
 });
 const fail = (status, message) => { const e = new Error(message); e.status = status; throw e; };
@@ -41,12 +41,12 @@ app.post('/api/login', wrap(async (req, res) => {
   if ((intentos[k] || 0) >= 8) fail(429, 'Demasiados intentos. Espera unos minutos.');
   const r = await q('select id, usuario, nombre, rol, activo, contrasena from usuarios where lower(usuario)=lower($1)', [usuario]);
   const u = r.rows[0];
-  if (!u || !u.activo || u.contrasena !== sha(contrasena)) { intentos[k] = (intentos[k] || 0) + 1; setTimeout(() => delete intentos[k], 600000); fail(401, 'Usuario o contrasena incorrectos.'); }
+  if (!u || !u.activo || u.contrasena !== sha(contrasena)) { intentos[k] = (intentos[k] || 0) + 1; setTimeout(() => delete intentos[k], 600000); fail(401, 'Usuario o contraseña incorrectos.'); }
   delete intentos[k];
   const user = { id: u.id, usuario: u.usuario, nombre: u.nombre, rol: u.rol };
   res.json({ token: jwt.sign(user, SECRET, { expiresIn: '8h' }), user });
 }));
-const auth = (req, res, next) => { try { req.user = jwt.verify((req.headers.authorization || '').replace('Bearer ', ''), SECRET); next(); } catch (e) { res.status(401).json({ error: 'Sesion vencida' }); } };
+const auth = (req, res, next) => { try { req.user = jwt.verify((req.headers.authorization || '').replace('Bearer ', ''), SECRET); next(); } catch (e) { res.status(401).json({ error: 'Sesión vencida' }); } };
 const admin = (req, res, next) => req.user.rol === 'Admin' ? next() : res.status(403).json({ error: 'Solo para administradores.' });
 app.get('/healthz', (req, res) => res.send('ok'));
 app.get('/api/cuentas', wrap(async (req, res) => {
@@ -67,8 +67,8 @@ const T = {
 const needAdmin = (req, res, next) => T[req.params.t] ? ((T[req.params.t].admin && !(req.method === 'GET' && req.params.t !== 'usuarios')) ? admin(req, res, next) : next()) : res.status(404).json({ error: 'No existe' });
 const vals = (t, b, parcial) => T[t].cols.map(c => b[c]);
 function valida(t, b) {
-  if (t === 'usuarios' && !/^[A-Za-z0-9_]{4,15}$/.test(b.usuario || '')) fail(400, 'Usuario: 4 a 15 letras, numeros o guion bajo.');
-  if (t === 'proveedores') { if (!/^.{12,13}$/.test(b.rfc || '')) fail(400, 'El RFC debe tener 12 o 13 caracteres.'); if (!/^[0-9]{10}$/.test(b.telefono || '')) fail(400, 'Telefono: 10 digitos.'); }
+  if (t === 'usuarios' && !/^[A-Za-z0-9_]{4,15}$/.test(b.usuario || '')) fail(400, 'Usuario: 4 a 15 letras, números o guion bajo.');
+  if (t === 'proveedores') { if (!/^.{12,13}$/.test(b.rfc || '')) fail(400, 'El RFC debe tener 12 o 13 caracteres.'); if (!/^[0-9]{10}$/.test(b.telefono || '')) fail(400, 'Teléfono: 10 dígitos.'); }
   if (t === 'materiales' && !(+b.precio_referencia > 0)) fail(400, 'El precio debe ser mayor a 0.');
   if (t === 'equipos') {
     const L = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$/, nom = (b.nombre || '').trim(), fa = (b.falla || '').trim();
@@ -87,7 +87,7 @@ app.get('/api/t/:t', needAdmin, wrap(async (req, res) => {
 app.post('/api/t/:t', needAdmin, wrap(async (req, res) => {
   const n = req.params.t, t = T[n], b = req.body; valida(n, b);
   const cols = [...t.cols], v = vals(n, b);
-  if (n === 'usuarios') { if (!b.contrasena || b.contrasena.length < 6) fail(400, 'La contrasena debe tener al menos 6 caracteres.'); cols.push('contrasena'); v.push(sha(b.contrasena)); }
+  if (n === 'usuarios') { if (!b.contrasena || b.contrasena.length < 6) fail(400, 'La contraseña debe tener al menos 6 caracteres.'); cols.push('contrasena'); v.push(sha(b.contrasena)); }
   const r = await q(`insert into ${n} (${cols.join(',')}) values (${cols.map((_, i) => '$' + (i + 1))}) returning id`, v);
   res.json({ id: r.rows[0].id });
 }));
@@ -128,7 +128,7 @@ app.post('/api/ordenes', wrap(async (req, res) => {
   if (!partidas.length) fail(400, 'Agrega al menos una partida.');
   if (new Set(partidas.map(p => +p.id_material)).size !== partidas.length) fail(400, 'Un material no puede repetirse en la misma orden.');
   const prov = (await q('select activo from proveedores where id=$1', [id_proveedor])).rows[0];
-  if (!prov || !prov.activo) fail(400, 'El proveedor no esta activo.');
+  if (!prov || !prov.activo) fail(400, 'El proveedor no está activo.');
   const id = await tx(async c => {
     const o = await c.query('insert into ordenes_compra (id_proveedor, fecha_entrega, observaciones, creada_por) values ($1,$2,$3,$4) returning id', [id_proveedor, fecha_entrega, observaciones.slice(0, 200), req.user.usuario]);
     for (const p of partidas) await c.query('insert into partidas_orden (id_orden, id_material, cantidad, precio_unitario) values ($1,$2,$3,$4)', [o.rows[0].id, p.id_material, p.cantidad, p.precio_unitario]);
